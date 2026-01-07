@@ -1,0 +1,45 @@
+
+<router-outlet></router-outlet>
+
+<!-- Navigation Overlay for Demo Purposes -->
+<div class="nav-overlay flex flex-col items-end gap-2">
+  @if (menuOpen()) {
+    <div class="nav-menu bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-2xl p-2 min-w-[200px] flex flex-col gap-1 text-sm animate-in slide-in-from-bottom-5 fade-in duration-200">
+      <div class="px-2 py-1 text-xs font-bold text-slate-400 uppercase tracking-wider">Identity & Auth</div>
+      <a routerLink="/login" routerLinkActive="bg-indigo-50 text-indigo-600" class="px-3 py-2 rounded hover:bg-slate-50 dark:hover:bg-slate-700 dark:text-slate-200 block">Login / Join</a>
+      <a routerLink="/email-verify" routerLinkActive="bg-indigo-50 text-indigo-600" class="px-3 py-2 rounded hover:bg-slate-50 dark:hover:bg-slate-700 dark:text-slate-200 block">Email Verify</a>
+      <a routerLink="/security-reset" routerLinkActive="bg-indigo-50 text-indigo-600" class="px-3 py-2 rounded hover:bg-slate-50 dark:hover:bg-slate-700 dark:text-slate-200 block">Security Reset</a>
+      <a routerLink="/contract" routerLinkActive="bg-indigo-50 text-indigo-600" class="px-3 py-2 rounded hover:bg-slate-50 dark:hover:bg-slate-700 dark:text-slate-200 block">Terms Contract</a>
+      
+      <div class="px-2 py-1 text-xs font-bold text-slate-400 uppercase tracking-wider mt-2">Platform</div>
+      <a routerLink="/home-feed" routerLinkActive="bg-indigo-50 text-indigo-600" class="px-3 py-2 rounded hover:bg-slate-50 dark:hover:bg-slate-700 dark:text-slate-200 block">Home Feed</a>
+      <a routerLink="/post-detail" routerLinkActive="bg-indigo-50 text-indigo-600" class="px-3 py-2 rounded hover:bg-slate-50 dark:hover:bg-slate-700 dark:text-slate-200 block">Post Detail</a>
+      <a routerLink="/search" routerLinkActive="bg-indigo-50 text-indigo-600" class="px-3 py-2 rounded hover:bg-slate-50 dark:hover:bg-slate-700 dark:text-slate-200 block">Search & Discovery</a>
+      <a routerLink="/profile" routerLinkActive="bg-indigo-50 text-indigo-600" class="px-3 py-2 rounded hover:bg-slate-50 dark:hover:bg-slate-700 dark:text-slate-200 block">User Profile</a>
+      <a routerLink="/creation" routerLinkActive="bg-indigo-50 text-indigo-600" class="px-3 py-2 rounded hover:bg-slate-50 dark:hover:bg-slate-700 dark:text-slate-200 block">Creation Studio</a>
+      <a routerLink="/notifications" routerLinkActive="bg-indigo-50 text-indigo-600" class="px-3 py-2 rounded hover:bg-slate-50 dark:hover:bg-slate-700 dark:text-slate-200 block">Notifications</a>
+      
+      <div class="px-2 py-1 text-xs font-bold text-slate-400 uppercase tracking-wider mt-2">Governance & Ops</div>
+      <a routerLink="/pipeline" routerLinkActive="bg-indigo-50 text-indigo-600" class="px-3 py-2 rounded hover:bg-slate-50 dark:hover:bg-slate-700 dark:text-slate-200 block">Ingestion Pipeline</a>
+      <a routerLink="/moderation" routerLinkActive="bg-indigo-50 text-indigo-600" class="px-3 py-2 rounded hover:bg-slate-50 dark:hover:bg-slate-700 dark:text-slate-200 block">Mod Case View</a>
+      <a routerLink="/appeals" routerLinkActive="bg-indigo-50 text-indigo-600" class="px-3 py-2 rounded hover:bg-slate-50 dark:hover:bg-slate-700 dark:text-slate-200 block">Appeals Center</a>
+      <a routerLink="/forensics" routerLinkActive="bg-indigo-50 text-indigo-600" class="px-3 py-2 rounded hover:bg-slate-50 dark:hover:bg-slate-700 dark:text-slate-200 block">Forensics Lab</a>
+      <a routerLink="/scorecard" routerLinkActive="bg-indigo-50 text-indigo-600" class="px-3 py-2 rounded hover:bg-slate-50 dark:hover:bg-slate-700 dark:text-slate-200 block">Humanity Scorecard</a>
+      
+      <div class="px-2 py-1 text-xs font-bold text-slate-400 uppercase tracking-wider mt-2">Finance & Support</div>
+      <a routerLink="/wallet" routerLinkActive="bg-indigo-50 text-indigo-600" class="px-3 py-2 rounded hover:bg-slate-50 dark:hover:bg-slate-700 dark:text-slate-200 block">Wallet Overview</a>
+      <a routerLink="/transactions" routerLinkActive="bg-indigo-50 text-indigo-600" class="px-3 py-2 rounded hover:bg-slate-50 dark:hover:bg-slate-700 dark:text-slate-200 block">Transactions</a>
+      <a routerLink="/staking" routerLinkActive="bg-indigo-50 text-indigo-600" class="px-3 py-2 rounded hover:bg-slate-50 dark:hover:bg-slate-700 dark:text-slate-200 block">Staking</a>
+      <a routerLink="/support" routerLinkActive="bg-indigo-50 text-indigo-600" class="px-3 py-2 rounded hover:bg-slate-50 dark:hover:bg-slate-700 dark:text-slate-200 block">Support Portal</a>
+      <a routerLink="/training" routerLinkActive="bg-indigo-50 text-indigo-600" class="px-3 py-2 rounded hover:bg-slate-50 dark:hover:bg-slate-700 dark:text-slate-200 block">Training Hub</a>
+    </div>
+  }
+  
+  <button (click)="toggleMenu()" class="size-12 rounded-full bg-slate-900 text-white shadow-lg flex items-center justify-center hover:bg-slate-800 transition-all border border-slate-700">
+    @if (menuOpen()) {
+      <span class="material-symbols-outlined">close</span>
+    } @else {
+      <span class="material-symbols-outlined">menu</span>
+    }
+  </button>
+</div>
